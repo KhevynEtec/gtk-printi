@@ -6,6 +6,18 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="GTK Gráfica: banners, wind banners, cartões de visita, folders, cardápios, crachás e mais. Monte seu pedido e envie pelo WhatsApp.">
 <link rel="icon" href="img/logo.png">
+<link rel="canonical" href="https://khevynetec.github.io/gtk-printi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="GTK Gráfica">
+<meta property="og:title" content="GTK Gráfica: impresso certo, na hora certa">
+<meta property="og:description" content="Banners, wind banners, cartões de visita, folders, cardápios, adesivos e mais. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:url" content="https://khevynetec.github.io/gtk-printi/">
+<meta property="og:image" content="https://khevynetec.github.io/gtk-printi/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Folha saindo de uma impressora com o texto Impresso certo, na hora certa, e a logo da GTK">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
 <title>GTK Gráfica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -251,6 +263,66 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 </section>
 
 <style>
+.arq{padding-block:clamp(40px,6vw,80px)}
+.arq h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.arq .lead{color:var(--soft);margin:0 0 32px;max-width:40em}
+.arq-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.arq figure{margin:0}
+.arq svg{width:100%;height:auto;display:block}
+.arq figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.specs{margin:0;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);border-top:2px solid var(--k)}
+.specs dt,.specs dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.specs dt{font-weight:700;padding-right:16px}
+.specs dd{color:var(--soft)}
+.arq-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.arq-cta p{margin:0;font-weight:600}
+.arq-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:760px){.arq-g{grid-template-columns:1fr}.arq figure{max-width:420px}}
+@media(max-width:480px){.specs{grid-template-columns:1fr}.specs dt{border-bottom:0;padding-bottom:2px}.specs dd{padding-top:0}}
+</style>
+<section class="arq" id="arquivo" aria-labelledby="arq-t">
+  <div class="wrap">
+    <h2 id="arq-t">Como preparar seu arquivo</h2>
+    <p class="lead">Com o arquivo certo, o impresso sai como você imaginou, sem atraso para ajuste. Envie pelo WhatsApp junto com o pedido.</p>
+    <div class="arq-g">
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-labelledby="arq-svg-t">
+          <title id="arq-svg-t">Esquema de uma arte para impressão: a sangria passa 3 milímetros da linha de corte, e textos ficam dentro da margem de segurança, 3 milímetros para dentro do corte.</title>
+          <rect x="40" y="30" width="250" height="200" fill="#e0007f" opacity=".16"/>
+          <rect x="40" y="30" width="250" height="200" fill="none" stroke="#e0007f" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="58" y="48" width="214" height="164" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+          <rect x="76" y="66" width="178" height="128" fill="none" stroke="#0071a8" stroke-width="2" stroke-dasharray="3 4"/>
+          <rect x="92" y="86" width="110" height="14" rx="2" fill="#141414"/>
+          <rect x="92" y="110" width="80" height="9" rx="2" fill="#5b5e6b"/>
+          <rect x="92" y="126" width="96" height="9" rx="2" fill="#5b5e6b"/>
+          <rect x="196" y="150" width="44" height="30" rx="3" fill="#ffe500"/>
+          <line x1="290" y1="38" x2="312" y2="38" stroke="#e0007f" stroke-width="1.5"/><text x="316" y="43" font-size="16" fill="#141414" font-family="Archivo, sans-serif">Sangria</text>
+          <line x1="272" y1="100" x2="312" y2="100" stroke="#141414" stroke-width="1.5"/><text x="316" y="105" font-size="16" fill="#141414" font-family="Archivo, sans-serif">Corte</text>
+          <line x1="254" y1="170" x2="312" y2="170" stroke="#0071a8" stroke-width="1.5"/><text x="316" y="168" font-size="16" fill="#141414" font-family="Archivo, sans-serif">Margem de</text><text x="316" y="187" font-size="16" fill="#141414" font-family="Archivo, sans-serif">segurança</text>
+          <text x="40" y="262" font-size="16" fill="#5b5e6b" font-family="Archivo, sans-serif">3 mm para fora e 3 mm para dentro do corte</text>
+        </svg>
+        <figcaption>O fundo vai até a sangria; textos e logos ficam dentro da margem de segurança.</figcaption>
+      </figure>
+      <div>
+        <dl class="specs">
+          <dt>Formato</dt><dd>PDF, de preferência. JPG ou PNG também servem.</dd>
+          <dt>Resolução</dt><dd>300 dpi no tamanho final. Para banners e wind banners, a gente combina a resolução certa.</dd>
+          <dt>Sangria</dt><dd>3 mm de fundo além da linha de corte, em todos os lados.</dd>
+          <dt>Margem de segurança</dt><dd>Textos e logos a pelo menos 3 mm da linha de corte.</dd>
+          <dt>Cores</dt><dd>Em CMYK. Arquivos em RGB podem sair com cores diferentes da tela.</dd>
+          <dt>Fontes</dt><dd>Convertidas em curvas ou incorporadas ao PDF.</dd>
+        </dl>
+        <div class="arq-cta">
+          <p>Ainda não tem a arte? A GTK cria para você.</p>
+          <a id="waArte" href="#" target="_blank" rel="noopener">Pedir criação de arte<span class="sr"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
 .partners{padding-block:clamp(40px,6vw,80px)}
 .partners h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
 .partners>.wrap>p{color:var(--soft);margin:0 0 28px;max-width:38em}
@@ -333,7 +405,7 @@ $('groups').innerHTML=groups.map(g=>`<div class="group"><h3 style="--dot:${g.dot
 
 function link(text){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)}
 const hello='Olá, GTK! Vim pelo site e quero fazer um orçamento.';
-$('waDirect').href=link(hello);$('waFoot').href=link(hello);
+$('waDirect').href=link(hello);$('waFoot').href=link(hello);$('waArte').href=link('Olá, GTK! Vim pelo site e preciso de criação de arte.');
 
 function message(){
   const v=id=>$(id).value.trim(),lines=Object.keys(cart).map(id=>`• ${byId[id]}`);
