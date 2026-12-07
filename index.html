@@ -407,7 +407,7 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)'),TR=['#1fff80','#001aff
 function drawTrail(){}
 (()=>{if(!fine.matches)return;
   const cv=document.createElement('canvas');cv.className='fluid';cv.style.mixBlendMode='difference';cv.style.visibility='hidden';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-  const c=cv.getContext('2d');let T=[],D=[],on=false,lastMove=0,rr=6,lx=null,ly=null,mx=0,my=0,moved=false,dp=1;const LIFE=520;
+  const c=cv.getContext('2d');let T=[],D=[],on=false,lastMove=0,rr=6,lx=null,ly=null,mx=0,my=0,moved=false,dp=1;const LIFE=260;
   dp=Math.min(devicePixelRatio||1,1.5);cv.style.cssText+=';inset:auto;left:0;top:0;width:auto;height:auto';let bx=0,by=0,cw=0,ch=0;
   const ink=t=>TR[Math.floor(t/1100)%3];
   addEventListener('pointermove',e=>{if(still.matches||e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;moved=true;lastMove=performance.now();
@@ -418,7 +418,7 @@ function drawTrail(){}
     const dx=mx-lx,dy=my-ly,d=Math.hypot(dx,dy);if(d<1)return;const target=6+Math.min(1,d/30)*22,n=Math.max(1,Math.ceil(d/6));
     for(let i=1;i<=n;i++){const f=i/n;rr+=(target-rr)*.15;T.push({x:lx+dx*f,y:ly+dy*f,r:rr,t:now,c:col})}
     if(d>24&&Math.random()<.5){const a=Math.atan2(dy,dx)+(Math.random()<.5?1:-1)*(.5+Math.random()),v=2+Math.random()*4;D.push({x:mx,y:my,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:2+Math.random()*3,t:now,c:col})}
-    lx=mx;ly=my;if(T.length>240)T.splice(0,T.length-240)}
+    lx=mx;ly=my;if(T.length>120)T.splice(0,T.length-120)}
   function ribbon(run){const L=[],R=[];
     for(let i=0;i<run.length;i++){const p=run[i],a=run[Math.max(0,i-1)],b=run[Math.min(run.length-1,i+1)];let nx=-(b.y-a.y),ny=b.x-a.x;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
       L.push([p.x+nx*p.w,p.y+ny*p.w]);R.push([p.x-nx*p.w,p.y-ny*p.w])}
