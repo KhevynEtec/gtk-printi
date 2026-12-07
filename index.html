@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="GTK Gráfica: banners, wind banners, cartões de visita, folders, cardápios, crachás e mais. Monte seu pedido e envie pelo WhatsApp.">
 <link rel="icon" href="img/logo.png">
+<script>document.documentElement.classList.add('js')</script>
 <title>GTK Gráfica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,21 +59,34 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 </header>
 
 <style>
-.hero{position:relative;padding-block:clamp(40px,7vw,96px) clamp(36px,5vw,72px)}
-.sheet{position:relative;padding:clamp(24px,4vw,56px)}
-.crop{position:absolute;width:28px;height:28px;border-color:var(--k);border-style:solid;border-width:0}
-.crop.tl{top:0;left:0;border-top-width:1px;border-left-width:1px}
-.crop.tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
-.crop.bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
-.crop.br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
-.reg{position:absolute;top:-14px;left:50%;width:28px;height:28px;margin-left:-14px;border:1px solid var(--k);border-radius:50%;background:linear-gradient(var(--k),var(--k)) center/1px 100% no-repeat,linear-gradient(var(--k),var(--k)) center/100% 1px no-repeat}
-.plates{position:relative;font-size:clamp(44px,10.2vw,136px);font-stretch:125%;letter-spacing:-.01em;margin:0}
+.hero{background:var(--tint);padding-block:clamp(24px,4vw,56px) clamp(36px,5vw,72px)}
+.printer{position:relative;z-index:2;height:clamp(58px,7vw,76px);margin-inline:clamp(-22px,-2vw,-6px);border-radius:18px 18px 12px 12px;background:linear-gradient(#343a94,#22266e 55%,#191c55);box-shadow:0 14px 28px -14px rgba(20,22,70,.6),inset 0 1px 0 rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;padding:0 clamp(14px,2.4vw,26px) 12px}
+.printer::after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:7px;border-radius:4px;background:#0b0d2e;box-shadow:inset 0 2px 3px #000}
+.led{width:10px;height:10px;border-radius:50%;background:#3ddc84;flex:none}
+.printing .led{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.screen{background:#0b0d2e;color:#9fe3ff;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.inks{margin-left:auto;display:flex;gap:6px}
+.inks i{width:clamp(14px,2vw,24px);height:12px;border-radius:3px;background:var(--x);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.tray{position:relative;overflow:hidden;margin-top:-18px;padding:18px 10px 28px}
+.sheet{position:relative;padding:clamp(44px,5vw,64px) clamp(28px,4.4vw,64px);background:#fff;box-shadow:0 22px 40px -22px rgba(20,22,60,.45),0 0 0 1px rgba(20,22,60,.06)}
+.js .sheet{transform:translateY(-102%)}
+.on .sheet{animation:feed 2.6s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes feed{0%{transform:translateY(-102%)}18%,24%{transform:translateY(-76%)}42%,48%{transform:translateY(-51%)}66%,72%{transform:translateY(-25%)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .sheet{transform:none}}
+.crop{position:absolute;width:18px;height:18px;border-color:var(--k);border-style:solid;border-width:0}
+.crop.tl{top:12px;left:12px;border-top-width:1px;border-left-width:1px}
+.crop.tr{top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+.crop.bl{bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}
+.crop.br{bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+.reg{position:absolute;top:10px;left:50%;width:22px;height:22px;margin-left:-11px;border:1px solid var(--k);border-radius:50%;background:linear-gradient(var(--k),var(--k)) center/1px 100% no-repeat,linear-gradient(var(--k),var(--k)) center/100% 1px no-repeat}
+.plates{position:relative;font-size:clamp(44px,8.4vw,118px);font-stretch:125%;letter-spacing:-.01em;margin:0}
 .plates span{display:block;overflow-wrap:break-word}
-.plates .p{position:absolute;inset:0;mix-blend-mode:multiply;transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.plates .p{position:absolute;inset:0;mix-blend-mode:multiply;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) 2.5s}
 .plates .pc{color:var(--c);transform:translate(-9px,-5px)}
 .plates .pm{color:var(--m);transform:translate(8px,3px)}
 .plates .py{color:var(--y);transform:translate(-4px,8px)}
-.plates .pk{position:relative;color:var(--k);opacity:.12;transition:opacity 1.3s ease .2s}
+.plates .pk{position:relative;color:var(--k);opacity:.12;transition:opacity 1.3s ease 2.7s}
 .on .plates .p{transform:none}
 .on .plates .pk{opacity:1}
 .lede{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(28px,4vw,48px)}
@@ -84,12 +98,15 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .wa svg{grid-row:span 2;width:44px;height:44px}
 .wa b{font-size:20px;font-stretch:110%}
 .wa small{font-size:15px}
-@media(max-width:760px){.lede{grid-template-columns:1fr}.plates{font-size:clamp(34px,11.2vw,84px);font-stretch:112%}}
-@media(max-width:420px){.sheet{padding:28px 14px}.wa{padding:16px 18px}.wa b{font-size:18px}}
+@media(max-width:760px){.lede{grid-template-columns:1fr}.plates{font-size:clamp(28px,8.6vw,84px);font-stretch:108%}}
+@media(max-width:420px){.sheet{padding:40px 18px 36px}.wa{padding:16px 18px}.wa b{font-size:18px}}
 @media(min-width:761px) and (max-height:520px){.hero{padding-block:24px}}
 </style>
-<section class="hero wrap" id="inicio">
-  <div class="sheet">
+<section class="hero" id="inicio"><div class="wrap">
+  <div class="press">
+  <div class="printer" aria-hidden="true"><span class="led"></span><span class="screen" id="screen">Imprimindo…</span><span class="inks"><i style="--x:var(--c)"></i><i style="--x:var(--m)"></i><i style="--x:var(--y)"></i><i style="--x:var(--k)"></i></span></div>
+  <div class="tray">
+  <div class="sheet" id="sheet">
     <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i><i class="reg" aria-hidden="true"></i>
     <!-- impeccable-disable low-contrast: camadas C, M e Y decorativas do efeito de registro; o texto lido é a chapa K preta -->
     <h1 class="plates" id="plates">
@@ -99,6 +116,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
       <span class="pk">Impresso certo,<br>na hora certa.</span>
     </h1>
   </div>
+  </div>
+  </div>
   <div class="lede">
     <p>A GTK imprime <strong>banners, wind banners, cartões de visita, folders, cardápios, crachás</strong> e tudo que sua marca precisa mostrar. Monte seu pedido no catálogo e envie direto para o nosso WhatsApp.</p>
     <a class="wa" id="waDirect" href="#" target="_blank" rel="noopener">
@@ -107,7 +126,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
       <small>(11) 95585-4425</small>
     </a>
   </div>
-</section>
+</div></section>
 
 <style>
 .shop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3vw,48px);align-items:start;padding-block:clamp(28px,4vw,64px)}
@@ -321,7 +340,10 @@ function setOpen(o){cartEl.classList.toggle('open',o);tog.setAttribute('aria-exp
 $('cartHead').addEventListener('click',e=>{if(matchMedia('(max-width:900px)').matches)setOpen(!cartEl.classList.contains('open'))});
 function bump(){const n=$('count');n.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&n.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:260})}
 render();
-requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('on'),350));
+const sh=$('sheet'),pr=document.querySelector('.printer');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('screen').textContent='Pronto'}
+else{pr.classList.add('printing');sh.addEventListener('animationend',()=>{pr.classList.remove('printing');$('screen').textContent='Pronto'})}
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('on'),400));
 }
 </script>
 </body>
